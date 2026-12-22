@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="af">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153b30">
+<title>RUGBY IQ | Skoolrugby-bestuur</title>
+<style>
+:root{--green:#153b30;--green2:#236448;--lime:#b8e0bd;--bg:#f3f6f4;--card:#fff;--ink:#18251f;--muted:#718078;--line:#dfe7e1;--red:#a33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px max(18px,calc((100% - 1100px)/2));}
+.brand{font-size:27px;font-weight:900;letter-spacing:1px}.brand span{color:var(--lime)}.tag{font-size:11px;letter-spacing:1.6px;color:#c6d9cf;font-weight:700}
+.wrap{max-width:1100px;margin:auto;padding:18px}
+nav{display:flex;gap:8px;overflow:auto;padding:0 0 16px}
+nav button,.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;white-space:nowrap;color:var(--ink)}
+nav button.active,.btn.primary{background:var(--green);border-color:var(--green);color:white}
+.btn.danger{color:var(--red)}button:focus,input:focus,select:focus{outline:2px solid #73a98b;outline-offset:2px}
+h1{font-size:22px;margin:4px 0}h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px;min-width:0}.metric{font-size:27px;font-weight:850;letter-spacing:-1px}.label{font-size:10px;letter-spacing:.7px;font-weight:800;color:var(--muted)}
+.page{display:none}.page.active{display:block}.list{display:grid;gap:8px}.item{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;background:white;border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}label{font-size:11px;color:var(--muted);font-weight:750}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit;font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}.score{font-size:22px;font-weight:900}.pill{background:#edf4ef;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:800;color:var(--green2)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{font-size:10px;color:var(--muted);text-transform:uppercase}
+.bar{height:8px;background:#e6ede8;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--green2)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+.notice{background:#eef5ef;border:1px solid #d4e5d7;border-radius:11px;padding:12px;font-size:12px;color:#315640;margin:12px 0}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:13px}header{padding:19px 15px}.metric{font-size:24px}}
+</style>
+</head>
+<body>
+<header><div class="tag">SCHOOL RUGBY MANAGEMENT</div><div class="brand">RUGBY <span>IQ</span></div><div class="muted" style="color:#c6d9cf">Jou span. Jou statistieke. Jou data.</div></header>
+<main class="wrap">
+<nav aria-label="Hoofkieslys">
+<button class="active" data-page="dashboard">Dashboard</button><button data-page="matches">Wedstryde</button><button data-page="players">Spelers</button><button data-page="stats">Statistieke</button><button data-page="settings">Span & data</button>
+</nav>
+<section id="dashboard" class="page active">
+<div class="row"><div><h1 id="dashTeam">My Skoolspan</h1><div class="muted" id="dashSeason">Skoolrugby · Seisoen</div></div><span class="pill">SPAN OORSIG</span></div>
+<div class="grid" style="margin:14px 0"><div class="card"><div class="label">WEDSTRYDE</div><div class="metric" id="mGames">0</div></div><div class="card"><div class="label">OORWINGS</div><div class="metric" id="mWins">0</div></div><div class="card"><div class="label">PUNTE VIR</div><div class="metric" id="mFor">0</div></div><div class="card"><div class="label">PUNTE TEEN</div><div class="metric" id="mAgainst">0</div></div></div>
+<div class="card"><div class="row"><h2>Oorwinningskoers</h2><b id="winRate">0%</b></div><div class="bar" style="margin-top:10px"><span id="winBar" style="width:0%"></span></div></div>
+<div class="row" style="margin:18px 0 9px"><h2>Onlangse wedstryde</h2><button class="btn" data-jump="matches">Alle wedstryde →</button></div><div id="recentMatches" class="list"></div>
+<div class="row" style="margin:18px 0 9px"><h2>Spelerhoogtepunte</h2><button class="btn" data-jump="players">Spelers →</button></div><div id="topPlayers" class="list"></div>
+<div class="notice">Begin deur jou skoolspan se naam te verander en jou spelers by te voeg. Die voorbeelddata kan uitgevee word.</div>
+</section>
+<section id="matches" class="page">
+<div class="row"><div><h1>Wedstryde</h1><div class="muted">Registreer uitslae en wedstryddetails.</div></div><button class="btn primary" id="newMatch">+ Nuwe wedstryd</button></div>
+<div class="card hidden" id="matchFormCard"><h2 id="matchFormTitle">Registreer wedstryd</h2><form id="matchForm" style="margin-top:12px">
+<input type="hidden" id="matchId"><div class="field full"><label for="opponent">Teenstander</label><input id="opponent" required placeholder="Naam van skool"></div>
+<div class="field"><label for="matchDate">Datum</label><input id="matchDate" type="date" required></div><div class="field"><label for="matchType">Wedstrydtipe</label><select id="matchType"><option>Vriendskaplik</option><option>Ligawedstryd</option><option>Toernooi</option><option>Uitklop</option></select></div>
+<div class="field"><label for="ourScore">Ons punte</label><input id="ourScore" type="number" min="0" value="0" required></div><div class="field"><label for="theirScore">Teenstander se punte</label><input id="theirScore" type="number" min="0" value="0" required></div>
+<div class="field full"><label for="matchNotes">Notas (opsioneel)</label><input id="matchNotes" placeholder="Ligging, wedstrydnotas..."></div></form><div class="actions"><button class="btn primary" form="matchForm">Stoor wedstryd</button><button class="btn" id="cancelMatch">Kanselleer</button></div></div>
+<div id="matchList" class="list"></div>
+</section>
+<section id="players" class="page">
+<div class="row"><div><h1>Spelers</h1><div class="muted">Jou span se spelersregister.</div></div><button class="btn primary" id="newPlayer">+ Voeg speler by</button></div>
+<div class="card hidden" id="playerFormCard"><h2 id="playerFormTitle">Nuwe speler</h2><form id="playerForm" style="margin-top:12px"><input type="hidden" id="playerId">
+<div class="field full"><label for="playerName">Volle naam</label><input id="playerName" required></div><div class="field"><label for="playerNumber">Rugn nommer</label><input id="playerNumber" type="number" min="1" max="99" required></div>
+<div class="field"><label for="playerPosition">Posisie</label><select id="playerPosition"><option>Stut</option><option>Haker</option><option>Slot</option><option>Flank</option><option>Agsteman</option><option>Skrumskakel</option><option>Losskakel</option><option>Senters</option><option>Vleuel</option><option>Heelagter</option></select></div></form><div class="actions"><button class="btn primary" form="playerForm">Stoor speler</button><button class="btn" id="cancelPlayer">Kanselleer</button></div></div>
+<div class="card"><input id="playerSearch" placeholder="Soek speler op naam, nommer of posisie..."></div><div id="playerList" class="list"></div>
+</section>
+<section id="stats" class="page">
+<h1>Statistieke & prestasie</h1><div class="muted">Voer individuele prestasies in en volg jou spelers.</div>
+<div class="grid" style="margin:14px 0"><div class="card"><div class="label">DRIEË</div><div class="metric" id="tTries">0</div></div><div class="card"><div class="label">DUKSLAE</div><div class="metric" id="tTackles">0</div></div><div class="card"><div class="label">GEEL KAARTE</div><div class="metric" id="tYellow">0</div></div><div class="card"><div class="label">ROOI KAARTE</div><div class="metric" id="tRed">0</div></div></div>
+<div class="card"><h2>Voer wedstrydstatistieke in</h2><form id="statForm" style="margin-top:12px"><div class="field full"><label for="statPlayer">Speler</label><select id="statPlayer" required></select></div>
+<div class="field"><label>Drieë</label><input id="sTries" type="number" min="0" value="0"></div><div class="field"><label>Suksesvolle duikslae</label><input id="sTackles" type="number" min="0" value="0"></div>
+<div class="field"><label>Meters gedraf</label><input id="sMetres" type="number" min="0" value="0"></div><div class="field"><label>Aangeë</label><input id="sPasses" type="number" min="0" value="0"></div>
+<div class="field"><label>Omskeppings</label><input id="sConversions" type="number" min="0" value="0"></div><div class="field"><label>Geel kaarte</label><input id="sYellow" type="number" min="0" value="0"></div><div class="field"><label>Rooi kaarte</label><input id="sRed" type="number" min="0" value="0"></div></form><div class="actions"><button class="btn primary" id="saveStats">Stoor statistieke</button></div><p class="muted">Voer elke speler se statistieke ná 'n wedstryd in. Waardes word by sy seisoentotaal gevoeg.</p></div>
+<div class="card"><h2>Spelerranglys · Drieë</h2><div id="leaderboard"></div></div>
+</section>
+<section id="settings" class="page">
+<h1>Span & data</h1><div class="muted">Pas jou span aan en bestuur jou eie rugsteun.</div>
+<div class="card" style="margin-top:14px"><h2>Spanbesonderhede</h2><form id="teamForm" style="margin-top:12px"><div class="field full"><label for="teamName">Skool / span se naam</label><input id="teamName" required></div><div class="field"><label for="teamAge">Ouderdomsgroep</label><select id="teamAge"><option>O/13</option><option>O/12</option><option>O/14</option><option>O/15</option><option>O/16</option><option>O/17</option><option>O/18</option><option>Eerstespan</option></select></div><div class="field"><label for="teamSeason">Seisoen</label><input id="teamSeason" value="2026"></div></form><div class="actions"><button class="btn primary" form="teamForm">Stoor spanbesonderhede</button></div></div>
+<div class="card"><h2>Rugsteun en herstel</h2><p class="muted">Jou data word plaaslik in hierdie blaaier gestoor. Laai gereeld 'n rugsteun af sodat jy dit self kan bewaar.</p><div class="actions"><button class="btn primary" id="exportBtn">↓ Laai data-rugsteun af</button><label class="btn" for="importFile">↑ Herstel rugsteun</label><input class="hidden" type="file" id="importFile" accept=".json,application/json"></div></div>
+<div class="card"><h2>Begin van voor af</h2><p class="muted">Verwyder alle spelers, wedstryde en spaninstellings van hierdie toestel.</p><button class="btn danger" id="resetBtn">Vee alle data uit</button></div>
+<div class="notice"><b>Privaat en gratis:</b> Hierdie is 'n selfstandige toepassing. Geen rekening, intekening, betaalde API of eksterne databasis word gebruik nie. Jou data bly op hierdie toestel en in jou eie rugsteunlêers.</div>
+</section>
+<footer>RUGBY IQ · SCHOOL EDITION · 100% GRATIS · JOU DATA BLY JOUNE</footer>
+</main>
+<script>
+(()=>{
+const KEY='rugbyiq_school_v1';
+const blank=()=>({team:'My Skoolspan',age:'O/13',season:String(new Date().getFullYear()),players:[],matches:[],nextId:1});
+let data=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&Array.isArray(x.players)&&Array.isArray(x.matches)?x:blank()}catch{return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=id=>Math.max(0,Number($(id).value)||0);
+const fmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('af-ZA',{day:'numeric',month:'short',year:'numeric'}):'Geen datum';
+function page(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>page(b.dataset.jump));
+function result(m){return m.ours>m.theirs?'OORWINNING':m.ours<m.theirs?'NEDERLAAG':'GELYKOP'}
+function render(){
+const wins=data.matches.filter(m=>m.ours>m.theirs).length, total=data.matches.length,pct=total?Math.round(wins/total*100):0;
+$('dashTeam').textContent=data.team;$('dashSeason').textContent=`${data.age} · Seisoen ${data.season}`;
+$('mGames').textContent=total;$('mWins').textContent=wins;$('mFor').textContent=data.matches.reduce((s,m)=>s+m.ours,0);$('mAgainst').textContent=data.matches.reduce((s,m)=>s+m.theirs,0);$('winRate').textContent=pct+'%';$('winBar').style.width=pct+'%';
+$('recentMatches').innerHTML=data.matches.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(m=>`<div class="item"><div><b>${esc(m.opponent)}</b><div class="muted">${fmt(m.date)} · ${esc(m.type)}</div></div><div style="text-align:right"><div class="score">${m.ours} – ${m.theirs}</div><span class="pill">${result(m)}</span></div></div>`).join('')||'<div class="card muted">Nog geen wedstryde geregistreer nie.</div>';
+$('topPlayers').innerHTML=data.players.slice().sort((a,b)=>b.tries-a.tries).slice(0,4).map(p=>`<div class="item"><div><b>#${p.number} ${esc(p.name)}</b><div class="muted">${esc(p.position)}</div></div><b>${p.tries} drieë</b></div>`).join('')||'<div class="card muted">Voeg jou spelers by om hulle hier te sien.</div>';
+$('matchList').innerHTML=data.matches.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(m=>`<div class="item"><div><b>${esc(m.opponent)}</b><div class="muted">${fmt(m.date)} · ${esc(m.type)}${m.notes?' · '+esc(m.notes):''}</div></div><div style="text-align:right"><div class="score">${m.ours} – ${m.theirs}</div><span class="pill">${result(m)}</span><div class="actions"><button class="btn" data-edit-match="${m.id}">Wysig</button><button class="btn danger" data-del-match="${m.id}">Vee uit</button></div></div></div>`).join('')||'<div class="card muted">Geen wedstryde nie. Kies “Nuwe wedstryd” om te begin.</div>';
+$('playerList').innerHTML=data.players.filter(p=>(p.name+' '+p.number+' '+p.position).toLowerCase().includes($('playerSearch').value.toLowerCase())).map(p=>`<div class="item"><div><b>#${p.number} ${esc(p.name)}</b><div class="muted">${esc(p.position)}</div></div><div class="actions"><button class="btn" data-edit-player="${p.id}">Wysig</button><button class="btn danger" data-del-player="${p.id}">Verwyder</button></div></div>`).join('')||'<div class="card muted">Geen spelers gevind nie.</div>';
+$('statPlayer').innerHTML=data.players.map(p=>`<option value="${p.id}">#${p.number} ${esc(p.name)}</option>`).join('');
+const sum=k=>data.players.reduce((s,p)=>s+(p[k]||0),0);
+$('tTries').textContent=sum('tries');$('tTackles').textContent=sum('tackles');$('tYellow').textContent=sum('yellow');$('tRed').textContent=sum('red');
+$('leaderboard').innerHTML=data.players.slice().sort((a,b)=>b.tries-a.tries).map((p,i)=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><div><b>${i+1}. ${esc(p.name)}</b><div class="muted">#${p.number} · ${p.tackles} duikslae · ${p.metres} m</div></div><b>${p.tries} drieë</b></div>`).join('')||'<p class="muted">Geen spelerdata beskikbaar nie.</p>';
+$('teamName').value=data.team;$('teamAge').value=data.age;$('teamSeason').value=data.season;
+document.querySelectorAll('[data-edit-match]').forEach(b=>b.onclick=()=>editMatch(+b.dataset.editMatch));
+document.querySelectorAll('[data-del-match]').forEach(b=>b.onclick=()=>{if(confirm('Verwyder hierdie wedstryd?')){data.matches=data.matches.filter(m=>m.id!==+b.dataset.delMatch);save()}});
+document.querySelectorAll('[data-edit-player]').forEach(b=>b.onclick=()=>editPlayer(+b.dataset.editPlayer));
+document.querySelectorAll('[data-del-player]').forEach(b=>b.onclick=()=>{if(confirm('Verwyder hierdie speler en sy statistieke?')){data.players=data.players.filter(p=>p.id!==+b.dataset.delPlayer);save()}});
+}
+function editMatch(id){const m=data.matches.find(x=>x.id===id);if(!m)return;$('matchId').value=id;$('opponent').value=m.opponent;$('matchDate').value=m.date;$('matchType').value=m.type;$('ourScore').value=m.ours;$('theirScore').value=m.theirs;$('matchNotes').value=m.notes||'';$('matchFormTitle').textContent='Wysig wedstryd';$('matchFormCard').classList.remove('hidden');$('opponent').focus()}
+function editPlayer(id){const p=data.players.find(x=>x.id===id);if(!p)return;$('playerId').value=id;$('playerName').value=p.name;$('playerNumber').value=p.number;$('playerPosition').value=p.position;$('playerFormTitle').textContent='Wysig speler';$('playerFormCard').classList.remove('hidden')}
+$('newMatch').onclick=()=>{$('matchForm').reset();$('matchId').value='';$('matchDate').value=new Date().toISOString().slice(0,10);$('matchFormTitle').textContent='Registreer wedstryd';$('matchFormCard').classList.remove('hidden')};
+$('cancelMatch').onclick=()=>$('matchFormCard').classList.add('hidden');
+$('matchForm').onsubmit=e=>{e.preventDefault();const id=+$('matchId').value;const m={id:id||data.nextId++,opponent:$('opponent').value.trim(),date:$('matchDate').value,type:$('matchType').value,ours:val('ourScore'),theirs:val('theirScore'),notes:$('matchNotes').value.trim()};if(id)data.matches=data.matches.map(x=>x.id===id?m:x);else data.matches.push(m);$('matchFormCard').classList.add('hidden');save()};
+$('newPlayer').onclick=()=>{$('playerForm').reset();$('playerId').value='';$('playerFormTitle').textContent='Nuwe speler';$('playerFormCard').classList.remove('hidden')};
+$('cancelPlayer').onclick=()=>$('playerFormCard').classList.add('hidden');
+$('playerForm').onsubmit=e=>{e.preventDefault();const id=+$('playerId').value,n=+$('playerNumber').value;if(data.players.some(p=>p.number===n&&p.id!==id))return alert('Daardie rugbynommer is reeds in gebruik.');if(id){const p=data.players.find(x=>x.id===id);p.name=$('playerName').value.trim();p.number=n;p.position=$('playerPosition').value}else data.players.push({id:data.nextId++,name:$('playerName').value.trim(),number:n,position:$('playerPosition').value,tries:0,tackles:0,metres:0,passes:0,conversions:0,yellow:0,red:0});$('playerFormCard').classList.add('hidden');save()};
+$('playerSearch').oninput=render;
+$('saveStats').onclick=()=>{const p=data.players.find(x=>x.id===+$('statPlayer').value);if(!p)return alert('Voeg eers ’n speler by.');[['tries','sTries'],['tackles','sTackles'],['metres','sMetres'],['passes','sPasses'],['conversions','sConversions'],['yellow','sYellow'],['red','sRed']].forEach(([k,id])=>p[k]=(p[k]||0)+val(id));$('statForm').reset();save();alert('Statistieke is by die speler se seisoentotaal gevoeg.')};
+$('teamForm').onsubmit=e=>{e.preventDefault();data.team=$('teamName').value.trim();data.age=$('teamAge').value;data.season=$('teamSeason').value.trim();save();alert('Spanbesonderhede gestoor.')};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Rugby-IQ-rugsteun.json';a.click();URL.revokeObjectURL(url)};
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.players)||!Array.isArray(d.matches)||typeof d.team!=='string')throw Error();if(!confirm('Herstel hierdie rugsteun? Jou huidige data sal vervang word.'))return;data=d;save();alert('Rugsteun suksesvol herstel.')}catch(err){alert('Die lêer is nie ’n geldige Rugby IQ-rugsteun nie.')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('Dit sal ALLE Rugby IQ-data op hierdie toestel permanent uitvee. Gaan voort?')){data=blank();save();alert('Data is uitgevee.')}};
+render();
+})();
+</script>
+</body></html>
